@@ -1,0 +1,18 @@
+{
+  "name": "cookie-monster",
+  "version": "1.0.0",
+  "description": "Scan any website for cookies, trackers, and GDPR violations. Zero dependencies.",
+  "main": "index.js",
+  "bin": {
+    "cookie-monster": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["cookies", "privacy", "gdpr", "tracker", "security", "cli"],
+  "author": "NickCirv <nick@cirvgreen.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  }
+}
