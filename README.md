@@ -1,63 +1,58 @@
-<div align="center">
+![Nicholas Ashkar — cookie-monster](assets/nicholas-ashkar/banner.png)
 
 # cookie-monster
 
-**Scan any website for cookies, trackers, and GDPR issues — zero dependencies**
+Fetches a page and summarizes response cookies and known tracker signatures.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?labelColor=0B0A09)](https://opensource.org/licenses/MIT)
-[![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg?labelColor=0B0A09)](package.json)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D14-blue.svg?labelColor=0B0A09)](https://nodejs.org)
 
-</div>
 
-## Install
+<a id="usage"></a>
 
-```bash
-npx github:NickCirv/cookie-monster https://example.com
-```
-
-Or clone and run directly:
-
-```bash
-git clone https://github.com/NickCirv/cookie-monster
-node cookie-monster/index.js https://example.com
-```
-
-## Usage
-
-```bash
-npx github:NickCirv/cookie-monster https://nytimes.com
-npx github:NickCirv/cookie-monster bbc.co.uk        # https:// auto-added
-```
+<a id="example-output"></a>
 
 ## What it does
 
-Fetches a URL (following up to 5 redirects), reads `Set-Cookie` response headers, and scans the HTML for 20+ third-party tracker signatures. Outputs a colour-coded privacy score (0–100) with per-cookie security flag analysis (HttpOnly, Secure, SameSite) and a list of detected vendors (Google, Meta, TikTok, etc.).
+- Set-Cookie parsing.
+- Third-party source detection.
+- Tracker-name matching.
+- Cookie-flag summary.
 
-Runs entirely in Node.js built-ins — no npm install, no network calls beyond the target URL.
 
-## Example output
+<a id="install"></a>
 
-```
-🍪 COOKIE MONSTER
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Quickstart
 
-URL:  https://example.com
+Prerequisites: Node.js `>=20` and npm. The checkout below pins the source used for this documentation.
 
-Cookies Found: 3
-  🍪 _ga                 analytics    expires: 2 years     ⚠  no SameSite
-  🍪 session_id          session      expires: session      ✓ HttpOnly Secure
-  🍪 fbp                 advertising  expires: 90 days      ⚠  no HttpOnly
-
-Third-Party Scripts: 2
-  📡 Google Tag Manager (Google)
-  📡 Facebook Pixel (Meta)
-
-Privacy Score: ████████░░░░░░░░░░░░  42/100
-Verdict: "Moderate tracking. You're being watched, fam."
-
-Data shared with: Google, Meta
+```sh
+git clone https://github.com/NickCirv/cookie-monster.git
+cd cookie-monster
+git checkout 7fc1b214a4a876ab5295da2297382cf7e1b8e2f8
+node index.js http://localhost:3000
 ```
 
----
-<sub>Zero dependencies · Node ≥14 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+**Expected behavior (illustrative, not captured):** Against a running local site, prints observed cookies, tracker matches and a heuristic score.
+
+Examples are source-inspected, **not runtime-tested**. See the research record for verification gaps.
+
+## Boundaries and data
+
+It does not execute JavaScript or exercise a consent interface, so runtime trackers can be missed. Scores and labels do not establish GDPR compliance or violations.
+
+## Development
+
+The manifest defines `npm test` as:
+
+```sh
+node --test
+```
+
+The captured suite is a smoke check, not end-to-end behavior coverage. Examples include “entry is valid JavaScript”. Tests were not run for this documentation revision.
+
+See [implementation and command reference](docs/REFERENCE.md) for the package scripts and inspected interfaces, and [research record](docs/RESEARCH.md) for the pinned source, document decisions and unresolved checks.
+
+## License and contact
+
+See [LICENSE](LICENSE) for the original terms and attribution. Legal text is unchanged.
+
+[Nicholas Ashkar](https://nicholashkar.com/) · [Discuss a project](https://nicholashkar.com/#oxblood-contact)
